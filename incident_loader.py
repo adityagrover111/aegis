@@ -4,7 +4,7 @@ def load_incidents(file_path):
     try:
         with open(file_path, "r", encoding="utf-8") as file:
             incidents = json.load(file)
-            return incidents
+            validate_incidents(incidents)
 
     except FileNotFoundError:
         print("Unable to find an incident source")
@@ -12,6 +12,30 @@ def load_incidents(file_path):
     except json.JSONDecodeError:
         print("Invalid JSON format")
         raise
+    return incidents
+
+def validate_incidents(incidents):
+    if not isinstance(incidents, list):
+        raise ValueError("Incidents must be a list")
+
+    for incident in incidents:
+        if not isinstance(incident, dict):
+            raise ValueError("One or more incidents are not dictionaries")
+
+        if "severity" not in incident:
+            raise ValueError("One or more incidents have severity missing")
+
+        if "service" not in incident:
+            raise ValueError("One or more incidents have service missing")
+
+        if not isinstance(incident["service"], str) or incident["service"] == "":
+            raise ValueError("Service must be a non-empty string")
+
+        if not isinstance(incident["severity"], str) or incident["severity"] not in {"low", "medium", "critical", "high"}:
+            raise ValueError("Invalid severity")
+
+    return incidents
+        
 
 
 if __name__ == "__main__":

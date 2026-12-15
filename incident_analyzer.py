@@ -6,18 +6,20 @@ def summarize_incidents(incidents):
     total_incidents = len(incidents)
     critical_incidents = 0
     by_service = {}
+    by_severity= {}
 
     for incident in incidents:
-        if incident["severity"] == "critical":
-            critical_incidents += 1
-
         service = incident["service"]
         by_service[service] = by_service.get(service, 0) + 1
+        severity=incident["severity"]
+        by_severity[severity]=by_severity.get(severity,0)+1
+    critical_incidents=by_severity.get("critical",0)
 
     return {
         "total_incidents": total_incidents,
         "critical_incidents": critical_incidents,
-        "by_service": by_service
+        "by_service": by_service,
+        "by_severity":by_severity
     }
 
 if __name__ == "__main__":
