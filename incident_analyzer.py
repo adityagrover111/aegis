@@ -2,7 +2,7 @@ from incident_loader import load_incidents
 
 
 
-def summarize_incidents(incidents):
+def summarize_incidents(incidents:list[dict])->dict:
     total_incidents = len(incidents)
     critical_incidents = 0
     by_service = {}

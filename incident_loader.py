@@ -1,4 +1,7 @@
 import json
+import logging 
+
+logging.basicConfig(level=logging.INFO)
 
 def load_incidents(file_path):
     try:
@@ -7,10 +10,10 @@ def load_incidents(file_path):
             validate_incidents(incidents)
 
     except FileNotFoundError:
-        print("Unable to find an incident source")
+        logging.error("Unable to find an incident source")
         raise
     except json.JSONDecodeError:
-        print("Invalid JSON format")
+        logging.error("Invalid JSON format")
         raise
     return incidents
 
@@ -41,3 +44,5 @@ def validate_incidents(incidents):
 if __name__ == "__main__":
     incidents = load_incidents("data/incidents.json")
     print(incidents)
+
+
