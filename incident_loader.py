@@ -38,7 +38,17 @@ def validate_incidents(incidents):
             raise ValueError("Invalid severity")
 
     return incidents
-        
+
+def save_incidents(file_path, incidents):
+    validate_incidents(incidents)
+    data = json.dumps(incidents, indent=4)
+
+    try:
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.write(data)
+    except OSError:
+        logging.exception("Unable to save incidents to %s", file_path)
+        raise
 
 
 if __name__ == "__main__":
